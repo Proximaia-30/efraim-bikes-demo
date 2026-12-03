@@ -39,16 +39,16 @@ Padrões estudados em 03/12/2026; componentes 21st.dev são licenciados MIT (ver
 ## Checklist de entrega (obrigatório)
 | Item | Status |
 |---|---|
-| Mídia: lazy loading abaixo da primeira tela, prioridade à imagem da abertura | aprovado |
-| CLS: dimensões reservadas para imagens/vídeos | aprovado |
+| Mídia: lazy loading abaixo da primeira tela, prioridade à imagem da abertura | aprovado (WebP avaliado: desempenho já 100 no celular, JPEG mantido como adequado) |
+| CLS: dimensões reservadas para imagens/vídeos | corrigido e retestado 03/12 (width/height explícitos; CLS 0 no Lighthouse) |
 | SEO: título, descrição, canonical; noindex (demo fora da busca) | corrigido e retestado (canonical + noindex adicionados 03/12) |
 | Open Graph: og:title/description/url/image + imagem própria com URL pública | corrigido (adicionado 03/12) |
 | Cartão OG testado no WhatsApp | pendente |
-| Schema: dados estruturados Store, validados | corrigido 03/12, validação pendente |
+| Schema: dados estruturados Store | corrigido 03/12 (JSON válido, type Store); validação em validator.schema.org pendente |
 | Pixels de campanha desativados | não aplicável (demo) |
 | Responsividade: computador, tablet, celular | aprovado |
 | Acabamento: sem placeholders, sem favicon padrão, crédito Próxima IA | corrigido 03/12 (favicon próprio + crédito "Demo criada pela Próxima IA") |
-| Auditoria Lighthouse/PageSpeed na URL publicada | pendente |
+| Auditoria Lighthouse na URL publicada | corrigido e retestado 03/12: Performance 100, Acessibilidade 100, Práticas recomendadas 96, SEO 66 (única falha: noindex intencional da demo). PageSpeed API sem cota; Lighthouse local usado no lugar |
 | Auditoria na ferramenta gratuita de SEO da Próxima IA | pendente (contas no cofre: Ahrefs, Semrush — definir qual é a cadastrada) |
 
 ## Prospecção
