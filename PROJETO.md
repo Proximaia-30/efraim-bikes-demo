@@ -43,13 +43,16 @@ Padrões estudados em 03/12/2026; componentes 21st.dev são licenciados MIT (ver
 | CLS: dimensões reservadas para imagens/vídeos | corrigido e retestado 03/12 (width/height explícitos; CLS 0 no Lighthouse) |
 | SEO: título, descrição, canonical; noindex (demo fora da busca) | corrigido e retestado (canonical + noindex adicionados 03/12) |
 | Open Graph: og:title/description/url/image + imagem própria com URL pública | corrigido (adicionado 03/12) |
-| Cartão OG testado no WhatsApp | pendente |
+| Cartão OG testado no WhatsApp | corrigido e retestado 03/12: 1ª versão cortava mal no thumbnail quadrado (erro detectado após pergunta do Douglas); nova imagem crop-safe og2.jpg com conteúdo centralizado; card verificado no WhatsApp real às 18:22 e link com ?v=10 enviado ao Douglas às 18:23 |
 | Schema: dados estruturados Store | corrigido 03/12 (JSON válido, type Store); validação em validator.schema.org pendente |
 | Pixels de campanha desativados | não aplicável (demo) |
 | Responsividade: computador, tablet, celular | aprovado |
 | Acabamento: sem placeholders, sem favicon padrão, crédito Próxima IA | corrigido 03/12 (favicon próprio + crédito "Demo criada pela Próxima IA") |
 | Auditoria Lighthouse na URL publicada | corrigido e retestado 03/12: Performance 100, Acessibilidade 100, Práticas recomendadas 96, SEO 66 (única falha: noindex intencional da demo). PageSpeed API sem cota; Lighthouse local usado no lugar |
-| Auditoria na ferramenta gratuita de SEO da Próxima IA | pendente (contas no cofre: Ahrefs, Semrush — definir qual é a cadastrada) |
+| Auditoria na ferramenta gratuita de SEO da Próxima IA (Ahrefs Webmaster Tools) | em andamento 03/12: projeto "Efraim Bikes Demo" criado (escopo Path) e propriedade verificada via meta tag; primeiro crawl disparado às 18:17, resultados a coletar |
+
+## Incidentes
+- 03/12 ~18:10: após a loja elogiar a demo, o PR #4 (width/height para CLS) distorceu a imagem principal e fotos de clientes (zoom exagerado). Revertido no PR #6: corpo do HTML byte a byte igual à v7 (1887cb7), versão vista pela loja, mantendo apenas tags invisíveis no head. Verificado com screenshots 390px e 1440px. Lição: qualquer mudança, mesmo "invisível", exige verificação visual antes e depois do deploy; nada de alterar visual de demo já enviada sem aprovação do Douglas.
 
 ## Prospecção
 - Mensagem aprovada pelo Douglas e enviada em 03/12/2026 16:54 pelo WhatsApp comercial da Próxima IA.
