@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Efraim Bikes Elétricas · Brás de Pina, Rio de Janeiro</title>
+<meta name="description" content="Bikes elétricas no Rio: modelos potentes, planos para entregadores e empresas, suporte técnico e garantia.">
+<meta name="robots" content="noindex">
+<style>
+:root{--bg:#0b1220;--bg2:#101a2e;--ink:#eef3fb;--mut:#9aa8c0;--acc:#b6f24a;--line:#22304b}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+header{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:linear-gradient(#0b1220ee,#0b122200)}
+.logo{font-weight:800;letter-spacing:.02em;font-size:18px}.logo b{color:var(--acc)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--acc);color:#0b1220;font-weight:700;padding:12px 20px;border-radius:999px;font-size:15px;transition:transform .2s}
+.btn:active{transform:scale(.97)}.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.hero{height:230vh;position:relative}
+.sticky{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:flex-start;padding:92px 20px 24px;overflow:hidden}
+.tag{color:var(--acc);font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+h1{font-size:clamp(36px,10vw,96px);line-height:.98;font-weight:900;letter-spacing:-.03em;margin:12px 0 14px;max-width:12ch}
+h1 em{font-style:normal;color:var(--acc)}
+.sub{color:var(--mut);max-width:34ch;font-size:16px}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.bike{position:absolute;left:0;bottom:3vh;width:min(125vw,980px);will-change:transform;pointer-events:none}
+.bike img{width:100%;display:block;mask-image:radial-gradient(ellipse 70% 62% at 50% 52%,#000 55%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse 70% 62% at 50% 52%,#000 55%,transparent 100%)}
+.ghost-word{position:absolute;right:-4vw;top:14vh;font-size:34vw;font-weight:900;color:#ffffff06;letter-spacing:-.05em;line-height:1;pointer-events:none}
+.road{position:absolute;left:0;right:0;bottom:calc(3vh + 4%);height:1px;background:repeating-linear-gradient(90deg,var(--line) 0 24px,transparent 24px 48px)}
+section.blk{padding:90px 20px;max-width:1100px;margin:0 auto}
+h2{font-size:clamp(30px,7vw,54px);line-height:1.02;letter-spacing:-.03em;font-weight:800;margin:10px 0 28px;max-width:16ch}
+.grid{display:grid;gap:14px}
+@media(min-width:760px){.grid.c3{grid-template-columns:repeat(3,1fr)}.grid.c2{grid-template-columns:1fr 1fr}}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:22px}
+.card h3{font-size:19px;margin-bottom:6px}.card p{color:var(--mut);font-size:15px}
+.num{color:var(--acc);font-weight:800;font-size:13px;letter-spacing:.14em;margin-bottom:10px}
+.photo{border-radius:22px;overflow:hidden;position:relative;border:1px solid var(--line)}
+.photo img{width:100%;display:block;transform:scale(1.08);will-change:transform}
+.photo span{position:absolute;left:14px;bottom:12px;font-size:12px;background:#0b1220cc;padding:4px 10px;border-radius:999px;color:var(--mut)}
+.split{display:grid;gap:22px;align-items:center}
+@media(min-width:760px){.split{grid-template-columns:1.1fr 1fr}}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}.reveal.in{opacity:1;transform:none}
+.list{list-style:none;display:grid;gap:12px;margin-top:6px}
+.list li{padding-left:28px;position:relative;color:var(--ink)}
+.list li:before{content:"";position:absolute;left:0;top:8px;width:12px;height:12px;border-radius:50%;background:var(--acc)}
+.unit{display:flex;flex-direction:column;gap:6px}.unit small{color:var(--mut)}
+.band{background:var(--acc);color:#0b1220;padding:48px 20px;text-align:center}
+.band h2{margin:0 auto 18px;max-width:18ch}.band .btn{background:#0b1220;color:var(--acc)}
+footer{padding:36px 20px 90px;color:var(--mut);font-size:13px;text-align:center}
+.wa{position:fixed;right:16px;bottom:16px;z-index:30;background:var(--acc);color:#0b1220;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-weight:900;box-shadow:0 8px 24px #0008}
+#ck{position:fixed;left:12px;right:80px;bottom:16px;z-index:40;background:#fff;color:#0b1220;border-radius:16px;padding:14px 16px;font-size:13px;display:none;gap:10px;align-items:center;flex-wrap:wrap}
+#ck button{border:0;border-radius:999px;padding:9px 16px;font-weight:700;cursor:pointer}
+#ck .ok{background:#0b1220;color:#fff}#ck .no{background:#e5e9f0}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.photo img{transform:none}html{scroll-behavior:auto}}
+@media(max-height:720px){.sub{display:none}.bike{width:105vw}}
+</style></head><body>
+<header><div class="logo">EFRAIM<b>.</b>BIKES</div><a class="btn" href="https://wa.me/5521996122187?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Efraim%20Bikes%20El%C3%A9tricas%20e%20quero%20saber%20mais." >WhatsApp</a></header>
+
+<div class="hero" id="hero"><div class="sticky">
+<div class="ghost-word" aria-hidden="true">E-BIKE</div>
+<div class="tag">Bikes elétricas · Rio de Janeiro</div>
+<h1>A cidade mudou. <em>Seu ritmo também.</em></h1>
+<p class="sub">Agilidade, economia e menos trânsito parado. Modelos elétricos, planos para entregadores e empresas, suporte técnico e garantia.</p>
+<div class="cta"><a class="btn" href="https://wa.me/5521996122187?text=Ol%C3%A1!%20Quero%20conhecer%20as%20bikes%20el%C3%A9tricas.">Falar no WhatsApp</a><a class="btn ghost" href="#planos">Ver planos</a></div>
+<div class="road"></div>
+<div class="bike" id="bike"><img src="img/hero.jpg" alt="Bike elétrica preta, imagem ilustrativa" fetchpriority="high"></div>
+</div></div>
+
+<section class="blk" id="porque"><div class="tag reveal">Por que elétrica</div>
+<h2 class="reveal">Menos custo. Mais tempo na rua.</h2>
+<div class="grid c3">
+<div class="card reveal"><div class="num">01</div><h3>Agilidade</h3><p>Fure o trânsito e chegue no horário, sem depender de fila nem de estacionamento.</p></div>
+<div class="card reveal"><div class="num">02</div><h3>Economia real</h3><p>Rodar na eletricidade pesa muito menos no bolso do que combustível e manutenção de moto.</p></div>
+<div class="card reveal"><div class="num">03</div><h3>Suporte e garantia</h3><p>Suporte técnico completo e garantia para você rodar com tranquilidade.</p></div>
+</div></section>
+
+<section class="blk"><div class="split">
+<div class="photo reveal"><img data-par src="img/entrega.jpg" alt="Bike elétrica de entrega, imagem ilustrativa" loading="lazy"><span>Imagem ilustrativa</span></div>
+<div><div class="tag reveal">Para quem trabalha rodando</div><h2 class="reveal" id="planos">Planos para entregadores e empresas.</h2>
+<ul class="list reveal"><li>Condições especiais para entregadores</li><li>Frota para empresas e lojas com entrega</li><li>Modelos potentes e confiáveis</li><li>Peças e assistência com a loja que vendeu</li></ul>
+<div class="cta reveal"><a class="btn" href="https://wa.me/5521996122187?text=Ol%C3%A1!%20Quero%20saber%20dos%20planos%20para%20entregadores%2Fempresas.">Pedir condições</a></div></div>
+</div></section>
+
+<section class="blk"><div class="tag reveal">Modelos</div><h2 class="reveal">Escolha a bike do seu dia a dia.</h2>
+<div class="grid c3">
+<div class="card reveal"><div class="num">URBANA</div><h3>Trajeto diário</h3><p>Casa, trabalho e rua com conforto. Modelos conforme o estoque da loja.</p></div>
+<div class="card reveal"><div class="num">CARGA</div><h3>Entrega</h3><p>Com bagageiro e baú para quem vive de entregar.</p></div>
+<div class="card reveal"><div class="num">LAZER</div><h3>Fim de semana</h3><p>Passeio com autonomia, sem suar a ladeira.</p></div>
+</div>
+<p class="sub reveal" style="margin-top:16px;max-width:60ch">Os modelos e preços reais da loja entram aqui. Hoje, pergunte no WhatsApp o que está em estoque.</p></section>
+
+<section class="blk"><div class="split">
+<div><div class="tag reveal">Pós-venda</div><h2 class="reveal">Bike parada não rende.</h2>
+<p class="sub reveal" style="max-width:40ch">Bateria, motor, freio e revisão com quem conhece o seu modelo. Fale com a loja antes de a bike parar.</p></div>
+<div class="photo reveal"><img data-par src="img/detalhe.jpg" alt="Detalhe de motor e bateria, imagem ilustrativa" loading="lazy"><span>Imagem ilustrativa</span></div>
+</div></section>
+
+<section class="blk" id="lojas"><div class="tag reveal">Onde estamos</div><h2 class="reveal">Duas portas no Rio.</h2>
+<div class="grid c2">
+<div class="card unit reveal"><h3>Brás de Pina</h3><span>Estrada do Quitungo, 305</span><small>Rio de Janeiro, RJ</small><a class="btn" style="margin-top:10px;align-self:flex-start" href="https://wa.me/5521996169980">WhatsApp (21) 99616-9980</a></div>
+<div class="card unit reveal"><h3>Penha / Av. Brás de Pina</h3><span>Av. Brás de Pina, 96</span><small>Rio de Janeiro, RJ</small><a class="btn" style="margin-top:10px;align-self:flex-start" href="https://wa.me/5521996122187">WhatsApp (21) 99612-2187</a></div>
+</div></section>
+
+<div class="band"><h2>Pronto para assumir o controle da sua mobilidade?</h2><a class="btn" href="https://wa.me/5521996122187?text=Ol%C3%A1!%20Quero%20conhecer%20as%20bikes%20el%C3%A9tricas.">Chamar no WhatsApp</a></div>
+<footer>Efraim Bikes Elétricas · Rio de Janeiro, RJ<br>Imagens ilustrativas. Modelos, preços e condições conforme a loja.<br>Protótipo de apresentação · Próxima IA · <a href="privacidade.html" style="text-decoration:underline">Privacidade</a></footer>
+<a class="wa" href="https://wa.me/5521996122187" aria-label="WhatsApp">WA</a>
+<div id="ck" role="dialog"><span style="flex:1;min-width:200px">Usamos cookies de medição só se você aceitar. <a href="privacidade.html" style="text-decoration:underline">Saiba mais</a></span><button class="no">Recusar</button><button class="ok">Aceitar</button></div>
+<script>
+const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const hero=document.getElementById('hero'),bike=document.getElementById('bike');
+const par=[...document.querySelectorAll('[data-par]')];
+function f(){const h=hero.offsetHeight-innerHeight,p=Math.min(1,Math.max(0,-hero.getBoundingClientRect().top/h));
+ if(!rm){const w=innerWidth;bike.style.transform=`translate3d(${(-8+ p*(w<700?10:34))}vw,${-p*4}vh,0) scale(${1+p*.12})`;
+ par.forEach(i=>{const r=i.parentElement.getBoundingClientRect(),c=(r.top+r.height/2-innerHeight/2)/innerHeight;i.style.transform=`scale(1.08) translateY(${c*-18}px)`})}}
+addEventListener('scroll',()=>requestAnimationFrame(f),{passive:true});f();
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
+const ck=document.getElementById('ck');if(!localStorage.getItem('ck'))ck.style.display='flex';
+ck.querySelector('.ok').onclick=()=>{localStorage.setItem('ck','1');ck.style.display='none'};
+ck.querySelector('.no').onclick=()=>{localStorage.setItem('ck','0');ck.style.display='none'};
+</script></body></html>
