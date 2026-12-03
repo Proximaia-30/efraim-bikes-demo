@@ -18,15 +18,17 @@ header{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;justify-content:s
 .hero{height:260vh;position:relative}
 .sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;padding:84px 18px 20px;display:flex;flex-direction:column}
 h1{font-size:clamp(38px,11.5vw,104px);line-height:.95;font-weight:900;letter-spacing:-.035em;margin:12px 0 12px;max-width:11ch}
+.sticky>*:not(.stage):not(.word):not(.metr){position:relative;z-index:3}
 h1 em{font-style:normal;color:var(--acc)}
 .sub{color:var(--mut);max-width:34ch;font-size:16px}
 .cta{position:relative;z-index:3;display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-.stage{position:absolute;left:0;right:0;bottom:0;height:56%}
+.stage{position:absolute;left:0;right:0;bottom:0;height:52%;z-index:1}
 .word{position:absolute;left:-2vw;bottom:30%;font-size:44vw;font-weight:900;color:#2fd16b0d;letter-spacing:-.06em;line-height:.8;white-space:nowrap;will-change:transform}
-.ride{position:absolute;left:0;bottom:2%;width:min(104vw,980px);will-change:transform}
-.ride img{width:100%;border-radius:22px;-webkit-mask-image:radial-gradient(ellipse 72% 70% at 50% 50%,#000 60%,transparent 100%);mask-image:radial-gradient(ellipse 72% 70% at 50% 50%,#000 60%,transparent 100%)}
+.ride{position:absolute;left:0;bottom:0;width:min(104vw,980px);will-change:transform}
+.ride{isolation:isolate}.ride img{width:100%}.ride::after{content:'';position:absolute;inset:-1px;pointer-events:none;background:linear-gradient(var(--bg) 0,#06110b00 30%),linear-gradient(90deg,var(--bg) 0,#06110b00 14%,#06110b00 86%,var(--bg) 100%),linear-gradient(#06110b00 78%,var(--bg) 100%)}
 .hint{position:absolute;right:18px;bottom:16px;font-size:12px;color:var(--mut)}
 .metr{position:absolute;left:18px;bottom:18px;font-size:12px;color:var(--mut);letter-spacing:.1em;text-transform:uppercase}
+@media(min-width:900px){.stage{height:100%}.ride{left:auto;right:-3vw;bottom:8%;width:min(56vw,860px)}.ride::after{background:linear-gradient(var(--bg) 0,#06110b00 22%),linear-gradient(90deg,var(--bg) 0,#06110b00 22%,#06110b00 88%,var(--bg) 100%),linear-gradient(#06110b00 78%,var(--bg) 100%)}}
 /* sections */
 section.blk{padding:84px 18px;max-width:1120px;margin:0 auto}
 h2{font-size:clamp(30px,7.5vw,56px);line-height:1;letter-spacing:-.03em;font-weight:900;margin:10px 0 24px;max-width:16ch}
@@ -35,6 +37,7 @@ h2{font-size:clamp(30px,7.5vw,56px);line-height:1;letter-spacing:-.03em;font-wei
 .card h3{font-size:19px;margin-bottom:6px}.card p{color:var(--mut);font-size:15px}
 .num{color:var(--acc);font-weight:900;font-size:13px;letter-spacing:.14em;margin-bottom:10px}
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1)}.reveal.in{opacity:1;transform:none}
+.cli{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;margin:0 -18px;padding:0 18px}@media(min-width:760px){.cli{display:grid;grid-template-columns:repeat(3,1fr);margin:0;padding:0}}.cli figure{flex:0 0 76%;scroll-snap-align:center;border-radius:22px;overflow:hidden;background:var(--bg2);border:1px solid var(--line)}@media(min-width:760px){.cli figure{flex:auto}}.cli img{width:100%;aspect-ratio:4/5;object-fit:cover}.cli figcaption{padding:12px 16px;color:var(--mut);font-size:14px}
 /* catalog */
 .cat{display:grid;gap:18px}
 @media(min-width:900px){.cat{grid-template-columns:1fr 1fr}}
@@ -45,25 +48,25 @@ h2{font-size:clamp(30px,7.5vw,56px);line-height:1;letter-spacing:-.03em;font-wei
 .spin .drag{position:absolute;left:12px;bottom:12px;background:#06110bcc;color:var(--ink);font-size:12px;padding:5px 11px;border-radius:999px;display:flex;gap:6px;align-items:center;pointer-events:none;transition:opacity .4s}
 .pi{padding:18px 20px 22px}.pi h3{font-size:24px;letter-spacing:-.02em}.pi .k{color:var(--acc);font-size:12px;letter-spacing:.14em;font-weight:800;text-transform:uppercase}
 .specs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px}.specs span{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:4px 11px;color:var(--ink)}
-.prod.hl{border-color:var(--acc)}.badge{position:absolute;top:12px;left:12px;background:var(--acc);color:#04120a;font-weight:900;font-size:12px;padding:5px 11px;border-radius:999px;z-index:2;letter-spacing:.06em}
+.prod{position:relative}.prod.hl{border-color:var(--acc)}.badge{position:absolute;top:12px;left:12px;background:var(--acc);color:#04120a;font-weight:900;font-size:12px;padding:5px 11px;border-radius:999px;z-index:2;letter-spacing:.06em}
 .note{color:var(--mut);font-size:13px;margin-top:16px}
 .list{list-style:none;display:grid;gap:12px;margin-top:6px}.list li{padding-left:28px;position:relative}.list li:before{content:"";position:absolute;left:0;top:8px;width:12px;height:12px;border-radius:50%;background:var(--acc)}
 .unit{display:flex;flex-direction:column;gap:6px}.unit small{color:var(--mut)}
 .band{background:var(--acc);color:#04120a;padding:52px 18px;text-align:center}.band h2{margin:0 auto 18px;max-width:18ch}.band .btn{background:#04120a;color:var(--acc)}
 footer{padding:34px 18px 100px;color:var(--mut);font-size:13px;text-align:center}
-.wa{position:fixed;right:14px;bottom:14px;z-index:30;background:var(--acc);color:#04120a;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-weight:900;box-shadow:0 8px 24px #0008}
+.wa{position:fixed;right:14px;bottom:14px;z-index:30;background:var(--acc);color:#fff;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;box-shadow:0 8px 24px #0009}.wa .wai{width:32px;height:32px}.btn .wai{width:18px;height:18px}
 #ck{position:fixed;left:12px;right:78px;bottom:14px;z-index:40;background:#fff;color:#04120a;border-radius:16px;padding:12px 14px;font-size:13px;display:none;gap:10px;align-items:center;flex-wrap:wrap}
 #ck button{border:0;border-radius:999px;padding:8px 15px;font-weight:800;cursor:pointer}#ck .ok{background:#04120a;color:#fff}#ck .no{background:#e5e9f0}
 @media(max-height:720px){.sub{display:none}}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 </style></head><body>
-<header><a class="logo" href="#"><svg viewBox="0 0 20 26"><path fill="#2fd16b" d="M12 0 0 15h7l-3 11L20 9h-8z"/></svg>EFRAIM</a><a class="btn" href="https://wa.me/5521996122187?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Efraim%20e%20quero%20saber%20mais.">WhatsApp</a></header>
+<header><a class="logo" href="#"><svg viewBox="0 0 20 26"><path fill="#2fd16b" d="M12 0 0 15h7l-3 11L20 9h-8z"/></svg>EFRAIM</a><a class="btn" href="https://wa.me/5521996122187?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Efraim%20e%20quero%20saber%20mais."><svg class="wai" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>WhatsApp</a></header>
 
 <div class="hero" id="hero"><div class="sticky">
 <div class="tag">Mobilidade elétrica · Rio de Janeiro</div>
 <h1>Economia e <em>estilo</em> sobre duas rodas.</h1>
 <p class="sub">100% elétrica, sem gasolina. Entregas em todo o RJ, assistência técnica e garantia na loja de Brás de Pina.</p>
-<div class="cta"><a class="btn" href="#modelos">Ver modelos em 360°</a><a class="btn ghost" href="https://wa.me/5521996122187">Falar no WhatsApp</a></div>
+<div class="cta"><a class="btn" href="#modelos">Ver modelos em 360°</a><a class="btn ghost" href="https://wa.me/5521996122187"><svg class="wai" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Falar no WhatsApp</a></div>
 <div class="stage"><div class="word" id="word" aria-hidden="true">EFRAIM</div>
 <div class="ride" id="ride"><img id="rideimg" src="img/x13/2.jpg" alt="Scooter elétrica X13 Gamer, imagem ilustrativa"></div></div>
 <div class="metr" id="metr">X13 Gamer</div>
@@ -80,6 +83,13 @@ footer{padding:34px 18px 100px;color:var(--mut);font-size:13px;text-align:center
 <div class="cat" id="cat"></div>
 <p class="note">Imagens geradas a partir das fotos e artes publicadas no Instagram da loja, apenas para demonstração. Disponibilidade, cores, preços e condições: consulte a loja. Também na loja: Titan Tank.</p></section>
 
+<section class="blk" id="clientes"><div class="tag reveal">Clientes satisfeitos</div><h2 class="reveal">Quem levou, saiu rodando.</h2>
+<div class="cli">
+<figure class="reveal"><img src="img/clientes/1.jpg" alt="Cliente da Efraim com a scooter elétrica nova" loading="lazy"><figcaption>Cliente levando a scooter na loja</figcaption></figure>
+<figure class="reveal"><img src="img/clientes/2.jpg" alt="Cliente da Efraim com a moto elétrica nova" loading="lazy"><figcaption>Cliente com a moto elétrica nova</figcaption></figure>
+<figure class="reveal"><img src="img/clientes/3.jpg" alt="Cliente da Efraim com a scooter elétrica personalizada" loading="lazy"><figcaption>Cliente com a scooter personalizada</figcaption></figure>
+</div><p class="note">Fotos publicadas no Instagram da Efraim. Uso no site sujeito à autorização dos clientes.</p></section>
+
 <section class="blk"><div class="grid c2">
 <div><div class="tag reveal">Troca facilitada</div><h2 class="reveal">Aceitamos sua moto na troca.</h2><p class="sub reveal" style="max-width:40ch">Traga a sua, consulte as condições e dê o próximo passo para ter uma elétrica.</p>
 <div class="cta reveal"><a class="btn" href="https://wa.me/5521996122187?text=Ol%C3%A1!%20Quero%20saber%20da%20troca%20da%20minha%20moto.">Consultar troca</a></div></div>
@@ -89,9 +99,9 @@ footer{padding:34px 18px 100px;color:var(--mut);font-size:13px;text-align:center
 <section class="blk" id="loja"><div class="tag reveal">Onde estamos</div><h2 class="reveal">Loja em Brás de Pina.</h2>
 <div class="card unit reveal"><h3>Efraim Mobilidade Elétrica</h3><span>Brás de Pina, Rio de Janeiro, RJ</span><small>Endereço completo e horário: confirme com a loja no WhatsApp.</small><a class="btn" style="margin-top:10px;align-self:flex-start" href="https://wa.me/5521996122187">WhatsApp (21) 99612-2187</a></div></section>
 
-<div class="band"><h2>Sua próxima elétrica está aqui.</h2><a class="btn" href="https://wa.me/5521996122187?text=Ol%C3%A1!%20Quero%20conhecer%20as%20el%C3%A9tricas%20da%20Efraim.">Chamar no WhatsApp</a></div>
+<div class="band"><h2>Sua próxima elétrica está aqui.</h2><a class="btn" href="https://wa.me/5521996122187?text=Ol%C3%A1!%20Quero%20conhecer%20as%20el%C3%A9tricas%20da%20Efraim."><svg class="wai" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Chamar no WhatsApp</a></div>
 <footer>Efraim Mobilidade Elétrica · Brás de Pina, RJ<br>Protótipo de apresentação · Próxima IA · <a href="privacidade.html" style="text-decoration:underline">Privacidade</a></footer>
-<a class="wa" href="https://wa.me/5521996122187" aria-label="WhatsApp">WA</a>
+<a class="wa" href="https://wa.me/5521996122187?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Efraim." aria-label="Falar no WhatsApp"><svg class="wai" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
 <div id="ck" role="dialog"><span style="flex:1;min-width:180px">Usamos cookies de medição só se você aceitar. <a href="privacidade.html" style="text-decoration:underline">Saiba mais</a></span><button class="no">Recusar</button><button class="ok">Aceitar</button></div>
 <script>
 const P=[
