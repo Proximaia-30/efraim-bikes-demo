@@ -1,118 +1,127 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Efraim Bikes Elétricas · Brás de Pina, Rio de Janeiro</title>
-<meta name="description" content="Bikes elétricas no Rio: modelos potentes, planos para entregadores e empresas, suporte técnico e garantia.">
+<title>Efraim Mobilidade Elétrica · Brás de Pina, Rio de Janeiro</title>
+<meta name="description" content="Scooters e bikes elétricas no Rio: economia, entrega em todo o RJ, assistência técnica e garantia.">
 <meta name="robots" content="noindex">
 <style>
-:root{--bg:#0b1220;--bg2:#101a2e;--ink:#eef3fb;--mut:#9aa8c0;--acc:#b6f24a;--line:#22304b}
+:root{--bg:#06110b;--bg2:#0d1d14;--ink:#f2f8f3;--mut:#9db3a4;--acc:#2fd16b;--acc2:#b6f24a;--line:#1c3526}
 *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5;overflow-x:hidden}
-a{color:inherit;text-decoration:none}
-header{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:linear-gradient(#0b1220ee,#0b122200)}
-.logo{font-weight:800;letter-spacing:.02em;font-size:18px}.logo b{color:var(--acc)}
-.btn{display:inline-flex;align-items:center;gap:8px;background:var(--acc);color:#0b1220;font-weight:700;padding:12px 20px;border-radius:999px;font-size:15px;transition:transform .2s}
+a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
+header{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:12px 18px;background:linear-gradient(#06110bf0,#06110b00)}
+.logo{display:flex;align-items:center;gap:6px;font-weight:900;letter-spacing:.04em;font-size:19px}.logo svg{width:20px;height:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--acc);color:#04120a;font-weight:800;padding:12px 20px;border-radius:999px;font-size:15px;transition:transform .2s;border:0;cursor:pointer}
 .btn:active{transform:scale(.97)}.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
-.hero{height:230vh;position:relative}
-.sticky{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:flex-start;padding:92px 20px 24px;overflow:hidden}
-.tag{color:var(--acc);font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
-h1{font-size:clamp(36px,10vw,96px);line-height:.98;font-weight:900;letter-spacing:-.03em;margin:12px 0 14px;max-width:12ch}
+.tag{color:var(--acc);font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:800}
+/* hero */
+.hero{height:260vh;position:relative}
+.sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;padding:84px 18px 20px;display:flex;flex-direction:column}
+h1{font-size:clamp(38px,11.5vw,104px);line-height:.95;font-weight:900;letter-spacing:-.035em;margin:12px 0 12px;max-width:11ch}
 h1 em{font-style:normal;color:var(--acc)}
 .sub{color:var(--mut);max-width:34ch;font-size:16px}
-.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
-.bike{position:absolute;left:0;bottom:3vh;width:min(125vw,980px);will-change:transform;pointer-events:none}
-.bike img{width:100%;display:block;mask-image:radial-gradient(ellipse 70% 62% at 50% 52%,#000 55%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse 70% 62% at 50% 52%,#000 55%,transparent 100%)}
-.ghost-word{position:absolute;right:-4vw;top:14vh;font-size:34vw;font-weight:900;color:#ffffff06;letter-spacing:-.05em;line-height:1;pointer-events:none}
-.road{position:absolute;left:0;right:0;bottom:calc(3vh + 4%);height:1px;background:repeating-linear-gradient(90deg,var(--line) 0 24px,transparent 24px 48px)}
-section.blk{padding:90px 20px;max-width:1100px;margin:0 auto}
-h2{font-size:clamp(30px,7vw,54px);line-height:1.02;letter-spacing:-.03em;font-weight:800;margin:10px 0 28px;max-width:16ch}
-.grid{display:grid;gap:14px}
-@media(min-width:760px){.grid.c3{grid-template-columns:repeat(3,1fr)}.grid.c2{grid-template-columns:1fr 1fr}}
-.card{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:22px}
+.cta{position:relative;z-index:3;display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.stage{position:absolute;left:0;right:0;bottom:0;height:56%}
+.word{position:absolute;left:-2vw;bottom:30%;font-size:44vw;font-weight:900;color:#2fd16b0d;letter-spacing:-.06em;line-height:.8;white-space:nowrap;will-change:transform}
+.ride{position:absolute;left:0;bottom:2%;width:min(118vw,980px);will-change:transform}
+.ride img{width:100%;border-radius:22px;-webkit-mask-image:radial-gradient(ellipse 72% 70% at 50% 50%,#000 60%,transparent 100%);mask-image:radial-gradient(ellipse 72% 70% at 50% 50%,#000 60%,transparent 100%)}
+.hint{position:absolute;right:18px;bottom:16px;font-size:12px;color:var(--mut)}
+.metr{position:absolute;left:18px;bottom:18px;font-size:12px;color:var(--mut);letter-spacing:.1em;text-transform:uppercase}
+/* sections */
+section.blk{padding:84px 18px;max-width:1120px;margin:0 auto}
+h2{font-size:clamp(30px,7.5vw,56px);line-height:1;letter-spacing:-.03em;font-weight:900;margin:10px 0 24px;max-width:16ch}
+.grid{display:grid;gap:14px}@media(min-width:760px){.grid.c3{grid-template-columns:repeat(3,1fr)}.grid.c2{grid-template-columns:1fr 1fr}}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:22px}
 .card h3{font-size:19px;margin-bottom:6px}.card p{color:var(--mut);font-size:15px}
-.num{color:var(--acc);font-weight:800;font-size:13px;letter-spacing:.14em;margin-bottom:10px}
-.photo{border-radius:22px;overflow:hidden;position:relative;border:1px solid var(--line)}
-.photo img{width:100%;display:block;transform:scale(1.08);will-change:transform}
-.photo span{position:absolute;left:14px;bottom:12px;font-size:12px;background:#0b1220cc;padding:4px 10px;border-radius:999px;color:var(--mut)}
-.split{display:grid;gap:22px;align-items:center}
-@media(min-width:760px){.split{grid-template-columns:1.1fr 1fr}}
-.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}.reveal.in{opacity:1;transform:none}
-.list{list-style:none;display:grid;gap:12px;margin-top:6px}
-.list li{padding-left:28px;position:relative;color:var(--ink)}
-.list li:before{content:"";position:absolute;left:0;top:8px;width:12px;height:12px;border-radius:50%;background:var(--acc)}
+.num{color:var(--acc);font-weight:900;font-size:13px;letter-spacing:.14em;margin-bottom:10px}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1)}.reveal.in{opacity:1;transform:none}
+/* catalog */
+.cat{display:grid;gap:18px}
+@media(min-width:900px){.cat{grid-template-columns:1fr 1fr}}
+.prod{background:var(--bg2);border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.spin{position:relative;aspect-ratio:4/3;background:#0a6b35;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.spin img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+.spin img.on{opacity:1}
+.spin .drag{position:absolute;left:12px;bottom:12px;background:#06110bcc;color:var(--ink);font-size:12px;padding:5px 11px;border-radius:999px;display:flex;gap:6px;align-items:center;pointer-events:none;transition:opacity .4s}
+.pi{padding:18px 20px 22px}.pi h3{font-size:24px;letter-spacing:-.02em}.pi .k{color:var(--acc);font-size:12px;letter-spacing:.14em;font-weight:800;text-transform:uppercase}
+.specs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px}.specs span{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:4px 11px;color:var(--ink)}
+.prod.hl{border-color:var(--acc)}.badge{position:absolute;top:12px;left:12px;background:var(--acc);color:#04120a;font-weight:900;font-size:12px;padding:5px 11px;border-radius:999px;z-index:2;letter-spacing:.06em}
+.note{color:var(--mut);font-size:13px;margin-top:16px}
+.list{list-style:none;display:grid;gap:12px;margin-top:6px}.list li{padding-left:28px;position:relative}.list li:before{content:"";position:absolute;left:0;top:8px;width:12px;height:12px;border-radius:50%;background:var(--acc)}
 .unit{display:flex;flex-direction:column;gap:6px}.unit small{color:var(--mut)}
-.band{background:var(--acc);color:#0b1220;padding:48px 20px;text-align:center}
-.band h2{margin:0 auto 18px;max-width:18ch}.band .btn{background:#0b1220;color:var(--acc)}
-footer{padding:36px 20px 90px;color:var(--mut);font-size:13px;text-align:center}
-.wa{position:fixed;right:16px;bottom:16px;z-index:30;background:var(--acc);color:#0b1220;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-weight:900;box-shadow:0 8px 24px #0008}
-#ck{position:fixed;left:12px;right:80px;bottom:16px;z-index:40;background:#fff;color:#0b1220;border-radius:16px;padding:14px 16px;font-size:13px;display:none;gap:10px;align-items:center;flex-wrap:wrap}
-#ck button{border:0;border-radius:999px;padding:9px 16px;font-weight:700;cursor:pointer}
-#ck .ok{background:#0b1220;color:#fff}#ck .no{background:#e5e9f0}
-@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.photo img{transform:none}html{scroll-behavior:auto}}
-@media(max-height:720px){.sub{display:none}.bike{width:105vw}}
+.band{background:var(--acc);color:#04120a;padding:52px 18px;text-align:center}.band h2{margin:0 auto 18px;max-width:18ch}.band .btn{background:#04120a;color:var(--acc)}
+footer{padding:34px 18px 100px;color:var(--mut);font-size:13px;text-align:center}
+.wa{position:fixed;right:14px;bottom:14px;z-index:30;background:var(--acc);color:#04120a;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-weight:900;box-shadow:0 8px 24px #0008}
+#ck{position:fixed;left:12px;right:78px;bottom:14px;z-index:40;background:#fff;color:#04120a;border-radius:16px;padding:12px 14px;font-size:13px;display:none;gap:10px;align-items:center;flex-wrap:wrap}
+#ck button{border:0;border-radius:999px;padding:8px 15px;font-weight:800;cursor:pointer}#ck .ok{background:#04120a;color:#fff}#ck .no{background:#e5e9f0}
+@media(max-height:720px){.sub{display:none}}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 </style></head><body>
-<header><div class="logo">EFRAIM<b>.</b>BIKES</div><a class="btn" href="https://wa.me/5521996122187?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Efraim%20Bikes%20El%C3%A9tricas%20e%20quero%20saber%20mais." >WhatsApp</a></header>
+<header><a class="logo" href="#"><svg viewBox="0 0 20 26"><path fill="#2fd16b" d="M12 0 0 15h7l-3 11L20 9h-8z"/></svg>EFRAIM</a><a class="btn" href="https://wa.me/5521996122187?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Efraim%20e%20quero%20saber%20mais.">WhatsApp</a></header>
 
 <div class="hero" id="hero"><div class="sticky">
-<div class="ghost-word" aria-hidden="true">E-BIKE</div>
-<div class="tag">Bikes elétricas · Rio de Janeiro</div>
-<h1>A cidade mudou. <em>Seu ritmo também.</em></h1>
-<p class="sub">Agilidade, economia e menos trânsito parado. Modelos elétricos, planos para entregadores e empresas, suporte técnico e garantia.</p>
-<div class="cta"><a class="btn" href="https://wa.me/5521996122187?text=Ol%C3%A1!%20Quero%20conhecer%20as%20bikes%20el%C3%A9tricas.">Falar no WhatsApp</a><a class="btn ghost" href="#planos">Ver planos</a></div>
-<div class="road"></div>
-<div class="bike" id="bike"><img src="img/hero.jpg" alt="Bike elétrica preta, imagem ilustrativa" fetchpriority="high"></div>
+<div class="tag">Mobilidade elétrica · Rio de Janeiro</div>
+<h1>Economia e <em>estilo</em> sobre duas rodas.</h1>
+<p class="sub">100% elétrica, sem gasolina. Entregas em todo o RJ, assistência técnica e garantia na loja de Brás de Pina.</p>
+<div class="cta"><a class="btn" href="#modelos">Ver modelos em 360°</a><a class="btn ghost" href="https://wa.me/5521996122187">Falar no WhatsApp</a></div>
+<div class="stage"><div class="word" id="word" aria-hidden="true">EFRAIM</div>
+<div class="ride" id="ride"><img id="rideimg" src="img/x13/2.jpg" alt="Scooter elétrica X13 Gamer, imagem ilustrativa"></div></div>
+<div class="metr" id="metr">X13 Gamer</div>
 </div></div>
 
-<section class="blk" id="porque"><div class="tag reveal">Por que elétrica</div>
-<h2 class="reveal">Menos custo. Mais tempo na rua.</h2>
+<section class="blk"><div class="tag reveal">Por que elétrica</div><h2 class="reveal">Menos custo no mês. Mais tempo na rua.</h2>
 <div class="grid c3">
-<div class="card reveal"><div class="num">01</div><h3>Agilidade</h3><p>Fure o trânsito e chegue no horário, sem depender de fila nem de estacionamento.</p></div>
-<div class="card reveal"><div class="num">02</div><h3>Economia real</h3><p>Rodar na eletricidade pesa muito menos no bolso do que combustível e manutenção de moto.</p></div>
-<div class="card reveal"><div class="num">03</div><h3>Suporte e garantia</h3><p>Suporte técnico completo e garantia para você rodar com tranquilidade.</p></div>
+<div class="card reveal"><div class="num">01</div><h3>Sem gasolina</h3><p>100% elétrica. Você recarrega na tomada e roda sem abastecer.</p></div>
+<div class="card reveal"><div class="num">02</div><h3>Entrega em todo o RJ</h3><p>A loja entrega em todo o estado do Rio. Fale no WhatsApp e combine.</p></div>
+<div class="card reveal"><div class="num">03</div><h3>Assistência e revisão</h3><p>Assistência técnica especializada antes e depois da compra, na própria loja.</p></div>
 </div></section>
 
-<section class="blk"><div class="split">
-<div class="photo reveal"><img data-par src="img/entrega.jpg" alt="Bike elétrica de entrega, imagem ilustrativa" loading="lazy"><span>Imagem ilustrativa</span></div>
-<div><div class="tag reveal">Para quem trabalha rodando</div><h2 class="reveal" id="planos">Planos para entregadores e empresas.</h2>
-<ul class="list reveal"><li>Condições especiais para entregadores</li><li>Frota para empresas e lojas com entrega</li><li>Modelos potentes e confiáveis</li><li>Peças e assistência com a loja que vendeu</li></ul>
-<div class="cta reveal"><a class="btn" href="https://wa.me/5521996122187?text=Ol%C3%A1!%20Quero%20saber%20dos%20planos%20para%20entregadores%2Fempresas.">Pedir condições</a></div></div>
+<section class="blk" id="modelos"><div class="tag reveal">Modelos</div><h2 class="reveal">Gire, escolha, chame no WhatsApp.</h2>
+<div class="cat" id="cat"></div>
+<p class="note">Imagens geradas a partir das fotos e artes publicadas no Instagram da loja, apenas para demonstração. Disponibilidade, cores, preços e condições: consulte a loja. Também na loja: Titan Tank.</p></section>
+
+<section class="blk"><div class="grid c2">
+<div><div class="tag reveal">Troca facilitada</div><h2 class="reveal">Aceitamos sua moto na troca.</h2><p class="sub reveal" style="max-width:40ch">Traga a sua, consulte as condições e dê o próximo passo para ter uma elétrica.</p>
+<div class="cta reveal"><a class="btn" href="https://wa.me/5521996122187?text=Ol%C3%A1!%20Quero%20saber%20da%20troca%20da%20minha%20moto.">Consultar troca</a></div></div>
+<div class="card reveal"><div class="num">REVISÃO</div><h3>Manutenção em dia</h3><p>Revisões garantem segurança, desempenho e durabilidade. A Efraim cuida da sua elétrica antes e depois da compra.</p></div>
 </div></section>
 
-<section class="blk"><div class="tag reveal">Modelos</div><h2 class="reveal">Escolha a bike do seu dia a dia.</h2>
-<div class="grid c3">
-<div class="card reveal"><div class="num">URBANA</div><h3>Trajeto diário</h3><p>Casa, trabalho e rua com conforto. Modelos conforme o estoque da loja.</p></div>
-<div class="card reveal"><div class="num">CARGA</div><h3>Entrega</h3><p>Com bagageiro e baú para quem vive de entregar.</p></div>
-<div class="card reveal"><div class="num">LAZER</div><h3>Fim de semana</h3><p>Passeio com autonomia, sem suar a ladeira.</p></div>
-</div>
-<p class="sub reveal" style="margin-top:16px;max-width:60ch">Os modelos e preços reais da loja entram aqui. Hoje, pergunte no WhatsApp o que está em estoque.</p></section>
+<section class="blk" id="loja"><div class="tag reveal">Onde estamos</div><h2 class="reveal">Loja em Brás de Pina.</h2>
+<div class="card unit reveal"><h3>Efraim Mobilidade Elétrica</h3><span>Brás de Pina, Rio de Janeiro, RJ</span><small>Endereço completo e horário: confirme com a loja no WhatsApp.</small><a class="btn" style="margin-top:10px;align-self:flex-start" href="https://wa.me/5521996122187">WhatsApp (21) 99612-2187</a></div></section>
 
-<section class="blk"><div class="split">
-<div><div class="tag reveal">Pós-venda</div><h2 class="reveal">Bike parada não rende.</h2>
-<p class="sub reveal" style="max-width:40ch">Bateria, motor, freio e revisão com quem conhece o seu modelo. Fale com a loja antes de a bike parar.</p></div>
-<div class="photo reveal"><img data-par src="img/detalhe.jpg" alt="Detalhe de motor e bateria, imagem ilustrativa" loading="lazy"><span>Imagem ilustrativa</span></div>
-</div></section>
-
-<section class="blk" id="lojas"><div class="tag reveal">Onde estamos</div><h2 class="reveal">Duas portas no Rio.</h2>
-<div class="grid c2">
-<div class="card unit reveal"><h3>Brás de Pina</h3><span>Estrada do Quitungo, 305</span><small>Rio de Janeiro, RJ</small><a class="btn" style="margin-top:10px;align-self:flex-start" href="https://wa.me/5521996169980">WhatsApp (21) 99616-9980</a></div>
-<div class="card unit reveal"><h3>Penha / Av. Brás de Pina</h3><span>Av. Brás de Pina, 96</span><small>Rio de Janeiro, RJ</small><a class="btn" style="margin-top:10px;align-self:flex-start" href="https://wa.me/5521996122187">WhatsApp (21) 99612-2187</a></div>
-</div></section>
-
-<div class="band"><h2>Pronto para assumir o controle da sua mobilidade?</h2><a class="btn" href="https://wa.me/5521996122187?text=Ol%C3%A1!%20Quero%20conhecer%20as%20bikes%20el%C3%A9tricas.">Chamar no WhatsApp</a></div>
-<footer>Efraim Bikes Elétricas · Rio de Janeiro, RJ<br>Imagens ilustrativas. Modelos, preços e condições conforme a loja.<br>Protótipo de apresentação · Próxima IA · <a href="privacidade.html" style="text-decoration:underline">Privacidade</a></footer>
+<div class="band"><h2>Sua próxima elétrica está aqui.</h2><a class="btn" href="https://wa.me/5521996122187?text=Ol%C3%A1!%20Quero%20conhecer%20as%20el%C3%A9tricas%20da%20Efraim.">Chamar no WhatsApp</a></div>
+<footer>Efraim Mobilidade Elétrica · Brás de Pina, RJ<br>Protótipo de apresentação · Próxima IA · <a href="privacidade.html" style="text-decoration:underline">Privacidade</a></footer>
 <a class="wa" href="https://wa.me/5521996122187" aria-label="WhatsApp">WA</a>
-<div id="ck" role="dialog"><span style="flex:1;min-width:200px">Usamos cookies de medição só se você aceitar. <a href="privacidade.html" style="text-decoration:underline">Saiba mais</a></span><button class="no">Recusar</button><button class="ok">Aceitar</button></div>
+<div id="ck" role="dialog"><span style="flex:1;min-width:180px">Usamos cookies de medição só se você aceitar. <a href="privacidade.html" style="text-decoration:underline">Saiba mais</a></span><button class="no">Recusar</button><button class="ok">Aceitar</button></div>
 <script>
+const P=[
+{s:'x13',n:'X13 Gamer',k:'Destaque',hl:1,sp:['Scooter elétrica','Estilo esportivo','Disponível na loja'],m:'X13 Gamer'},
+{s:'etrek',n:'E-TREK',k:'Scooter',sp:['1000W','Até 50 km','Freio a disco diant. e tras.','Cesto dianteiro'],m:'E-TREK'},
+{s:'bee',n:'BEE',k:'Scooter',sp:['500W','Até 40 km','Suporta até 120 kg','Recarga 6 a 8 h'],m:'BEE'},
+{s:'xplus',n:'X Plus',k:'Scooter',sp:['Scooter elétrica','Pneus largos','Disponível na loja'],m:'X Plus'},
+{s:'inow',n:'Bike INOW 1000W',k:'Bike elétrica',sp:['1000W','Até 50 km','Câmbio Shimano','Freio a disco','Até 150 kg'],m:'Bike INOW 1000W'}];
+const cat=document.getElementById('cat');
+P.forEach(p=>{const d=document.createElement('article');d.className='prod reveal'+(p.hl?' hl':'');
+d.innerHTML=(p.hl?'<span class="badge">DESTAQUE</span>':'')+'<div class="spin" data-s="'+p.s+'">'+[0,1,2,3,4,5,6,7].map(i=>'<img src="img/'+p.s+'/'+i+'.jpg" alt="'+p.n+' ângulo '+(i+1)+', imagem ilustrativa" '+(i?'loading="lazy"':'')+'>').join('')+'<span class="drag">↔ arraste para girar</span></div><div class="pi"><div class="k">'+p.k+'</div><h3>'+p.n+'</h3><div class="specs">'+p.sp.map(x=>'<span>'+x+'</span>').join('')+'</div><a class="btn" href="https://wa.me/5521996122187?text='+encodeURIComponent('Olá! Quero saber do modelo '+p.m+' (vi no site).')+'">Quero a '+p.n+'</a></div>';
+cat.appendChild(d)});
 const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const hero=document.getElementById('hero'),bike=document.getElementById('bike');
-const par=[...document.querySelectorAll('[data-par]')];
+document.querySelectorAll('.spin').forEach(el=>{const im=[...el.querySelectorAll('img')],N=im.length;let f=0,x0=null,f0=0,user=false,vis=false;
+const show=i=>{f=((i%N)+N)%N;im.forEach((m,j)=>m.classList.toggle('on',j===f))};show(0);
+const st=e=>{x0=e.clientX;f0=f;user=true;el.querySelector('.drag').style.opacity=0};
+el.addEventListener('pointerdown',e=>{st(e);el.setPointerCapture(e.pointerId)});
+el.addEventListener('pointermove',e=>{if(x0===null)return;show(f0-Math.round((e.clientX-x0)/(el.clientWidth/N*0.9)))});
+['pointerup','pointercancel'].forEach(t=>el.addEventListener(t,()=>{x0=null}));
+new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(el);
+if(!rm){let acc=0;setInterval(()=>{if(vis&&!user&&x0===null){acc++;show(f+1)}},650)}});
+const hero=document.getElementById('hero'),ride=document.getElementById('ride'),word=document.getElementById('word'),ri=document.getElementById('rideimg');
+[0,1,2].forEach(i=>{const m=new Image();m.src='img/x13/'+i+'.jpg'});
 function f(){const h=hero.offsetHeight-innerHeight,p=Math.min(1,Math.max(0,-hero.getBoundingClientRect().top/h));
- if(!rm){const w=innerWidth;bike.style.transform=`translate3d(${(-8+ p*(w<700?10:34))}vw,${-p*4}vh,0) scale(${1+p*.12})`;
- par.forEach(i=>{const r=i.parentElement.getBoundingClientRect(),c=(r.top+r.height/2-innerHeight/2)/innerHeight;i.style.transform=`scale(1.08) translateY(${c*-18}px)`})}}
+if(rm)return;const w=innerWidth;ride.style.transform='translate3d('+(-8+p*(w<700?12:30))+'vw,'+(-p*3)+'vh,0) scale('+(1+p*.1)+')';
+word.style.transform='translate3d('+(-p*28)+'vw,0,0)';
+const fr=[2,2,2,1,1,0];ri.src='img/x13/'+fr[Math.min(fr.length-1,Math.floor(p*fr.length))]+'.jpg'}
 addEventListener('scroll',()=>requestAnimationFrame(f),{passive:true});f();
-const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.15});
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
 const ck=document.getElementById('ck');if(!localStorage.getItem('ck'))ck.style.display='flex';
-ck.querySelector('.ok').onclick=()=>{localStorage.setItem('ck','1');ck.style.display='none'};
-ck.querySelector('.no').onclick=()=>{localStorage.setItem('ck','0');ck.style.display='none'};
+ck.querySelector('.ok').onclick=()=>{localStorage.setItem('ck','1');ck.style.display='none'};ck.querySelector('.no').onclick=()=>{localStorage.setItem('ck','0');ck.style.display='none'};
 </script></body></html>
